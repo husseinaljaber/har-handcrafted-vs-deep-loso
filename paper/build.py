@@ -61,11 +61,26 @@ def main():
     out_html = os.path.join(HERE, "paper.html")
     open(out_html, "w", encoding="utf-8").write(html)
     pdf = os.path.join(HERE, "HAR_LOSO_Alcabir_2026.pdf")
-    url = "file:///" + out_html.replace("\\", "/")
+    body_pdf = os.path.join(HERE, "_paper_body.pdf")
+    cover_pdf = os.path.join(HERE, "_cover.pdf")
+    print_pdf(out_html, body_pdf)
+    print_pdf(os.path.join(HERE, "cover.html"), cover_pdf)
+    from pypdf import PdfWriter
+    w = PdfWriter()
+    for f in (cover_pdf, body_pdf):
+        w.append(f)
+    with open(pdf, "wb") as fh:
+        w.write(fh)
+    os.remove(body_pdf)
+    os.remove(cover_pdf)
+    print("wrote", pdf)
+
+
+def print_pdf(html_path, pdf_path):
+    url = "file:///" + html_path.replace("\\", "/")
     subprocess.run([find_browser(), "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                     "--run-all-compositor-stages-before-draw", "--virtual-time-budget=5000",
-                    f"--print-to-pdf={pdf}", url], check=True, capture_output=True)
-    print("wrote", pdf)
+                    f"--print-to-pdf={pdf_path}", url], check=True, capture_output=True)
 
 
 if __name__ == "__main__":
