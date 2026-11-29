@@ -217,7 +217,7 @@ a { color: inherit; text-decoration: none; }
 
 <h3>C. Window length and model size (RQ3)</h3>
 <p>Longer windows improve the classical models on UCI HAR (Table VII, Fig. 4): from 1.28 s to 5.12 s, macro-F1 rises by 2.8 points for LR, 1.6 for SVM and 1.2 for RF (Wilcoxon <i>p</i> &lt; 0.003 for all three). The deep models do not benefit: the 1D-CNN is flat (92.4 → 92.6%, <i>p</i> = 0.11) and the CNN-LSTM even degrades from 92.0% to 90.4% (−1.8 points per subject, <i>p</i> = 0.010), probably because longer windows halve the number of training examples while the LSTM must summarise longer sequences.
- <b>H3 is partly supported</b> (see also the size analysis below).</p>
+ <b>H3 is partly supported</b>: longer windows help the classical models but not the deep ones, and accuracy drops only for very small CNNs (see below).</p>
 <div class="tbl">
 <div class="tcap">Table VII<b>Effect of window length on subject-wise macro-F1 (%, mean ± std over seeds)</b></div>
 <table>
