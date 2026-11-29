@@ -128,7 +128,7 @@ a { color: inherit; text-decoration: none; }
 <tr><td>CNN-LSTM</td><td>5/5</td><td>95.33±0.17</td><td>91.37±1.10</td><td>91.52±1.08</td><td>60.5</td><td>3.80</td></tr>
 <tr class="rule"><td colspan="7" class="grp">WISDM</td></tr>
 <tr><td>LR</td><td>2/2</td><td>71.23±0.01</td><td>64.72±0.37</td><td>64.62±0.30</td><td>8.2</td><td>6.62</td></tr>
-<tr><td>RF</td><td>2/1</td><td>86.23</td><td>67.06±0.30</td><td>67.21±0.43</td><td>13.4</td><td>19.02</td></tr>
+<tr><td>RF</td><td>2/2</td><td>86.23±0.00</td><td>67.06±0.30</td><td>67.21±0.43</td><td>13.4</td><td>19.02</td></tr>
 <tr><td>SVM</td><td>1/1</td><td>77.49</td><td>67.25</td><td>66.97</td><td>11.2</td><td>10.52</td></tr>
 <tr><td>1D-CNN</td><td>1/1</td><td>78.24</td><td>62.92</td><td>62.96</td><td>9.4</td><td>15.28</td></tr>
 <tr><td>CNN-LSTM</td><td>1/0</td><td>–</td><td>63.37</td><td>63.57</td><td>10.2</td><td>–</td></tr>
@@ -146,7 +146,7 @@ a { color: inherit; text-decoration: none; }
 <tr><td>UCI HAR</td><td>1D-CNN</td><td>+3.49</td><td>[+1.51, +6.36]</td><td>&lt;0.001</td><td>+0.90</td></tr>
 <tr><td>UCI HAR</td><td>CNN-LSTM</td><td>+4.11</td><td>[+2.06, +6.95]</td><td>&lt;0.001</td><td>+1.00</td></tr>
 <tr class="rule"><td>WISDM</td><td>LR</td><td>+6.73</td><td>[+5.10, +8.65]</td><td>&lt;0.001</td><td>+1.00</td></tr>
-<tr><td>WISDM</td><td>RF</td><td>+18.91</td><td>[+14.54, +24.09]</td><td>&lt;0.001</td><td>+1.00</td></tr>
+<tr><td>WISDM</td><td>RF</td><td>+18.81</td><td>[+14.49, +23.91]</td><td>&lt;0.001</td><td>+1.00</td></tr>
 <tr><td>WISDM</td><td>SVM</td><td>+10.23</td><td>[+7.43, +13.57]</td><td>&lt;0.001</td><td>+1.00</td></tr>
 <tr><td>WISDM</td><td>1D-CNN</td><td>+15.74</td><td>[+12.48, +19.31]</td><td>&lt;0.001</td><td>+1.00</td></tr>
 </tbody></table></div>
@@ -216,7 +216,7 @@ a { color: inherit; text-decoration: none; }
 <figcaption>Fig. 3. Row-normalised confusion matrices (%) on UCI HAR, subject-wise, averaged over seeds: SVM (left) and 1D-CNN (right). The main error for both is sitting ↔ standing.</figcaption></figure>
 
 <h3>C. Window length and model size (RQ3)</h3>
-<p>Longer windows improve the classical models on UCI HAR (Table VII, Fig. 4): from 1.28 s to 5.12 s, macro-F1 rises by 2.8 points for LR, 1.6 for SVM and 1.2 for RF (Wilcoxon <i>p</i> &lt; 0.003 for all three). The deep models change little between 1.28 s and 2.56 s (within one standard deviation); their 5.12-s runs are still in progress and will be added in the final version.
+<p>Longer windows improve the classical models on UCI HAR (Table VII, Fig. 4): from 1.28 s to 5.12 s, macro-F1 rises by 2.8 points for LR, 1.6 for SVM and 1.2 for RF (Wilcoxon <i>p</i> &lt; 0.003 for all three). The deep models do not benefit: the 1D-CNN is flat (92.4 → 92.6%, <i>p</i> = 0.11) and the CNN-LSTM even degrades from 92.0% to 90.4% (−1.8 points per subject, <i>p</i> = 0.010), probably because longer windows halve the number of training examples while the LSTM must summarise longer sequences.
  <b>H3 is partly supported</b> (see also the size analysis below).</p>
 <div class="tbl">
 <div class="tcap">Table VII<b>Effect of window length on subject-wise macro-F1 (%, mean ± std over seeds)</b></div>
@@ -226,12 +226,12 @@ a { color: inherit; text-decoration: none; }
 <tr><td>UCI HAR</td><td>LR</td><td>91.98±0.30</td><td>93.16±0.44</td><td>94.77±0.54</td></tr>
 <tr><td>UCI HAR</td><td>RF</td><td>92.14±0.43</td><td>92.80±0.34</td><td>93.32±0.35</td></tr>
 <tr><td>UCI HAR</td><td>SVM</td><td>92.49±0.27</td><td>93.37±0.34</td><td>94.08±0.39</td></tr>
-<tr><td>UCI HAR</td><td>1D-CNN</td><td>92.42±0.62</td><td>92.81±0.90</td><td>92.60±1.14</td></tr>
-<tr><td>UCI HAR</td><td>CNN-LSTM</td><td>92.01±1.11</td><td>91.52±1.08</td><td>92.17</td></tr>
+<tr><td>UCI HAR</td><td>1D-CNN</td><td>92.42±0.62</td><td>92.81±0.90</td><td>92.59±0.80</td></tr>
+<tr><td>UCI HAR</td><td>CNN-LSTM</td><td>92.01±1.11</td><td>91.52±1.08</td><td>90.38±2.89</td></tr>
 </tbody></table></div>
 <figure class="span"><img src="../figures/fig_window.svg" alt="window length" style="width:50%">
 <figcaption>Fig. 4. Subject-wise macro-F1 vs. window length (error bars: std over seeds).</figcaption></figure>
-<p><b>Model size and latency.</b> Table VIII and Fig. 5 report size and single-thread CPU latency per window. The deep models are compact: the 1D-CNN with <i>k</i> = 64 has 45k parameters (175 KB) and needs 0.7–0.9 ms per window, and even <i>k</i> = 8 (1.1k parameters, 4 KB) remains usable. The classical pipelines are dominated by feature extraction (28–71 ms per window in our NumPy/SciPy implementation), and RF is very large (11.9 MB on UCI HAR and 955 MB on WISDM, because fully grown trees on 10<sup>5</sup> windows have 4.8 million nodes). LR is the smallest classical model (11–15 KB). How macro-F1 changes with CNN width is still being computed and will be added in the final version.
+<p><b>Model size and latency.</b> Table VIII and Fig. 5 report size and single-thread CPU latency per window. The deep models are compact: the 1D-CNN with <i>k</i> = 64 has 45k parameters (175 KB) and needs 0.7–0.9 ms per window, and even <i>k</i> = 8 (1.1k parameters, 4 KB) remains usable. The classical pipelines are dominated by feature extraction (28–71 ms per window in our NumPy/SciPy implementation), and RF is very large (11.9 MB on UCI HAR and 955 MB on WISDM, because fully grown trees on 10<sup>5</sup> windows have 4.8 million nodes). LR is the smallest classical model (11–15 KB). Shrinking the CNN costs accuracy only below <i>k</i> = 32: on UCI HAR macro-F1 is 92.8% for <i>k</i> = 128 and 64, 92.2% for <i>k</i> = 32, 90.7% for <i>k</i> = 16 and 89.4% for <i>k</i> = 8, so a 12k-parameter (48 KB) network keeps almost all of the accuracy.
 </p>
 <div class="tbl span">
 <div class="tcap">Table VIII<b>Model size and single-thread CPU latency per window (batch size 1; classical models include feature extraction) with subject-wise macro-F1 (%). For RF, “parameters” is the number of tree nodes.</b></div>
@@ -241,7 +241,11 @@ a { color: inherit; text-decoration: none; }
 <tr><td>UCI HAR</td><td>LR</td><td>1,284</td><td>11.1</td><td>41.40</td><td>93.16±0.44</td></tr>
 <tr><td>UCI HAR</td><td>RF</td><td>108,588</td><td>11,945.6</td><td>70.52</td><td>92.80±0.34</td></tr>
 <tr><td>UCI HAR</td><td>SVM</td><td>219,006</td><td>4,799.4</td><td>44.40</td><td>93.37±0.34</td></tr>
+<tr><td>UCI HAR</td><td>1D-CNN (<i>k</i>=8)</td><td>1,126</td><td>4.4</td><td>0.57</td><td>89.41±1.54</td></tr>
+<tr><td>UCI HAR</td><td>1D-CNN (<i>k</i>=16)</td><td>3,526</td><td>13.8</td><td>0.60</td><td>90.67±1.36</td></tr>
+<tr><td>UCI HAR</td><td>1D-CNN (<i>k</i>=32)</td><td>12,166</td><td>47.5</td><td>0.65</td><td>92.15±0.72</td></tr>
 <tr><td>UCI HAR</td><td>1D-CNN (<i>k</i>=64)</td><td>44,806</td><td>175.0</td><td>0.85</td><td>92.81±0.90</td></tr>
+<tr><td>UCI HAR</td><td>1D-CNN (<i>k</i>=128)</td><td>171,526</td><td>670.0</td><td>1.44</td><td>92.78±1.05</td></tr>
 <tr><td>UCI HAR</td><td>CNN-LSTM</td><td>57,414</td><td>224.3</td><td>1.69</td><td>91.52±1.08</td></tr>
 <tr class="rule"><td>WISDM</td><td>LR</td><td>2,574</td><td>14.6</td><td>33.98</td><td>64.62±0.30</td></tr>
 <tr><td>WISDM</td><td>RF</td><td>4,814,148</td><td>977,963.7</td><td>66.87</td><td>67.21±0.43</td></tr>
