@@ -1,1 +1,10 @@
-<p>The model-size and latency analysis (CNN width <i>k</i> ∈ {8, …, 128}, Table VIII) is still running and will be reported in the final version.</p>
+<p><b>Model size and latency.</b> Table VIII and Fig. 5 report size and single-thread CPU latency per window. The deep models are compact: the 1D-CNN with <i>k</i> = 64 has 45k parameters (175 KB) and needs 0.7–0.9 ms per window, and even <i>k</i> = 8 (1.1k parameters, 4 KB) remains usable. The classical pipelines are dominated by feature extraction (28–71 ms per window in our NumPy/SciPy implementation), and RF is very large (11.9 MB on UCI HAR and 955 MB on WISDM, because fully grown trees on 10<sup>5</sup> windows have 4.8 million nodes). LR is the smallest classical model (11–15 KB). {{SIZE_F1}}</p>
+<div class="tbl span">
+<div class="tcap">Table VIII<b>Model size and single-thread CPU latency per window (batch size 1; classical models include feature extraction) with subject-wise macro-F1 (%). For RF, “parameters” is the number of tree nodes.</b></div>
+<table>
+<thead><tr><th>Data</th><th>Model</th><th>Parameters</th><th>Size (KB)</th><th>Latency (ms)</th><th>Macro-F1</th></tr></thead>
+<tbody>
+{{TABLE:efficiency}}
+</tbody></table></div>
+<figure class="span"><img src="../figures/fig_size.svg" alt="size vs F1">
+<figcaption>Fig. 5. Subject-wise macro-F1 vs. model size (log scale). Circles: 1D-CNN with different widths <i>k</i>; squares: classical models; triangle: CNN-LSTM.</figcaption></figure>

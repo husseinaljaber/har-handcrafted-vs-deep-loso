@@ -54,7 +54,7 @@ def main():
     html = html.replace("{{ABSTRACT}}", open(os.path.join(HERE, "abstract.html"), encoding="utf-8").read().strip())
     html = html.replace("{{REPO_URL}}", open(os.path.join(HERE, "repo_url.txt"), encoding="utf-8").read().strip())
     html = html.replace("{{WIN_W}}", open(os.path.join(HERE, "win_w.txt")).read().strip())
-    for key in ("WINDOW_DEEP", "SIZE_SECTION"):
+    for key in ("WINDOW_DEEP", "SIZE_SECTION", "SIZE_F1"):
         f = os.path.join(HERE, key.lower() + ".html")
         html = html.replace("{{" + key + "}}", open(f, encoding="utf-8").read() if os.path.exists(f) else "")
     html = re.sub(r"\{\{TABLE:(\w+)\}\}", lambda m: tex_rows_to_html(os.path.join(TAB, m.group(1) + ".tex")), html)

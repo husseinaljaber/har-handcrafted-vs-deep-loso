@@ -58,7 +58,7 @@ a { color: inherit; text-decoration: none; }
 
 <div class="cols">
 
-<div class="abstract"><p><i>Abstract</i>—Human activity recognition (HAR) papers often report near-perfect accuracy obtained with random window-level splits, in which data from the same person appear in both training and test sets. We compare handcrafted time/frequency features with classical classifiers (logistic regression, random forest, SVM) against end-to-end deep models on raw signals (1D-CNN, CNN-LSTM) on two public datasets — UCI HAR (smartphone, 30 subjects, 6 activities) and WISDM (smartwatch, 51 subjects, 18 activities) — under a leaky random 5-fold split and a subject-wise 5-fold split, using identical windows, folds and seeds. Paired tests at the subject level (Wilcoxon, Friedman/Nemenyi, effect sizes, bootstrap confidence intervals) show that the random split inflates macro-F1 for every model, by 3–6 points on UCI HAR and by up to 19 points on WISDM (all <i>p</i> &lt; 0.001). Under subject-wise evaluation, deep models do not outperform handcrafted features: on UCI HAR all models lie within about two points (Friedman <i>p</i> = 0.18), and on WISDM the best handcrafted models (SVM, RF) beat the deep models by about four to five points (<i>p</i> &lt; 0.001). Longer windows help the classical models, and handcrafted pipelines remain competitive in size and latency. The evaluation protocol, not the model family, dominates the reported performance.</p></div>
+<div class="abstract"><p><i>Abstract</i>—Human activity recognition (HAR) papers often report near-perfect accuracy obtained with random window-level splits, in which data from the same person appear in both training and test sets. We compare handcrafted time/frequency features with classical classifiers (logistic regression, random forest, SVM) against end-to-end deep models on raw signals (1D-CNN, CNN-LSTM) on two public datasets — UCI HAR (smartphone, 30 subjects, 6 activities) and WISDM (smartwatch, 51 subjects, 18 activities) — under a leaky random 5-fold split and a subject-wise 5-fold split, using identical windows, folds and seeds. Paired tests at the subject level (Wilcoxon, Friedman/Nemenyi, effect sizes, bootstrap confidence intervals) show that the random split inflates macro-F1 for every model, by 3–6 points on UCI HAR and by up to 19 points on WISDM (all <i>p</i> &lt; 0.001). Under subject-wise evaluation, deep models do not outperform handcrafted features: on UCI HAR all models lie within about two points (Friedman <i>p</i> = 0.18), and on WISDM the best handcrafted models (SVM, RF) beat the deep models by about four to five points (<i>p</i> &lt; 0.001). Longer windows help the classical models, whereas the deep models are far smaller and faster at inference (0.6–1.7 ms per window and under 0.7 MB, versus 28–71 ms including feature extraction and up to 955 MB for RF). The evaluation protocol, not the model family, dominates the reported performance.</p></div>
 <div class="keywords"><p><i>Index Terms</i>—human activity recognition, wearable sensors, subject-independent evaluation, data leakage, handcrafted features, 1D convolutional neural network, edge devices.</p></div>
 
 <h2>I. Introduction</h2>
@@ -127,9 +127,9 @@ a { color: inherit; text-decoration: none; }
 <tr><td>1D-CNN</td><td>5/5</td><td>95.94±0.16</td><td>92.55±0.90</td><td>92.81±0.90</td><td>60.8</td><td>3.13</td></tr>
 <tr><td>CNN-LSTM</td><td>5/5</td><td>95.33±0.17</td><td>91.37±1.10</td><td>91.52±1.08</td><td>60.5</td><td>3.80</td></tr>
 <tr class="rule"><td colspan="7" class="grp">WISDM</td></tr>
-<tr><td>LR</td><td>1/1</td><td>71.24</td><td>64.99</td><td>64.83</td><td>6.3</td><td>6.41</td></tr>
-<tr><td>RF</td><td>1/1</td><td>86.23</td><td>67.27</td><td>67.51</td><td>14.8</td><td>18.72</td></tr>
-<tr><td>SVM</td><td>1/0</td><td>–</td><td>67.25</td><td>66.97</td><td>11.2</td><td>–</td></tr>
+<tr><td>LR</td><td>2/2</td><td>71.23±0.01</td><td>64.72±0.37</td><td>64.62±0.30</td><td>8.2</td><td>6.62</td></tr>
+<tr><td>RF</td><td>2/1</td><td>86.23</td><td>67.06±0.30</td><td>67.21±0.43</td><td>13.4</td><td>19.02</td></tr>
+<tr><td>SVM</td><td>1/1</td><td>77.49</td><td>67.25</td><td>66.97</td><td>11.2</td><td>10.52</td></tr>
 <tr><td>1D-CNN</td><td>1/1</td><td>78.24</td><td>62.92</td><td>62.96</td><td>9.4</td><td>15.28</td></tr>
 <tr><td>CNN-LSTM</td><td>1/0</td><td>–</td><td>63.37</td><td>63.57</td><td>10.2</td><td>–</td></tr>
 </tbody></table></div>
@@ -145,8 +145,9 @@ a { color: inherit; text-decoration: none; }
 <tr><td>UCI HAR</td><td>SVM</td><td>+3.66</td><td>[+2.06, +5.75]</td><td>&lt;0.001</td><td>+1.00</td></tr>
 <tr><td>UCI HAR</td><td>1D-CNN</td><td>+3.49</td><td>[+1.51, +6.36]</td><td>&lt;0.001</td><td>+0.90</td></tr>
 <tr><td>UCI HAR</td><td>CNN-LSTM</td><td>+4.11</td><td>[+2.06, +6.95]</td><td>&lt;0.001</td><td>+1.00</td></tr>
-<tr class="rule"><td>WISDM</td><td>LR</td><td>+6.53</td><td>[+4.93, +8.45]</td><td>&lt;0.001</td><td>+1.00</td></tr>
-<tr><td>WISDM</td><td>RF</td><td>+18.71</td><td>[+14.46, +23.71]</td><td>&lt;0.001</td><td>+1.00</td></tr>
+<tr class="rule"><td>WISDM</td><td>LR</td><td>+6.73</td><td>[+5.10, +8.65]</td><td>&lt;0.001</td><td>+1.00</td></tr>
+<tr><td>WISDM</td><td>RF</td><td>+18.91</td><td>[+14.54, +24.09]</td><td>&lt;0.001</td><td>+1.00</td></tr>
+<tr><td>WISDM</td><td>SVM</td><td>+10.23</td><td>[+7.43, +13.57]</td><td>&lt;0.001</td><td>+1.00</td></tr>
 <tr><td>WISDM</td><td>1D-CNN</td><td>+15.74</td><td>[+12.48, +19.31]</td><td>&lt;0.001</td><td>+1.00</td></tr>
 </tbody></table></div>
 
@@ -160,7 +161,7 @@ a { color: inherit; text-decoration: none; }
 <thead><tr><th>Data</th><th>LR</th><th>RF</th><th>SVM</th><th>CNN</th><th>C-L</th><th>χ²</th><th><i>p</i></th><th>CD</th></tr></thead>
 <tbody>
 <tr><td>UCI HAR</td><td>3.17</td><td>2.78</td><td>3.00</td><td>2.55</td><td>3.50</td><td>6.3</td><td>0.175</td><td>1.11</td></tr>
-<tr><td>WISDM</td><td>3.45</td><td>2.24</td><td>2.00</td><td>3.84</td><td>3.47</td><td>55.5</td><td>&lt;0.001</td><td>0.85</td></tr>
+<tr><td>WISDM</td><td>3.47</td><td>2.12</td><td>2.02</td><td>3.86</td><td>3.53</td><td>60.9</td><td>&lt;0.001</td><td>0.85</td></tr>
 </tbody></table></div>
 <div class="tbl">
 <div class="tcap">Table V<b>Deep − classical per-subject macro-F1 (points), subject-wise: 95% bootstrap CI, Wilcoxon <i>p</i>, <i>r</i><sub>rb</sub> and number of subjects where the deep model wins</b></div>
@@ -173,11 +174,11 @@ a { color: inherit; text-decoration: none; }
 <tr><td>UCI HAR</td><td>CNN-LSTM – LR</td><td>-2.13</td><td>[-4.35, +0.07]</td><td>0.184</td><td>-0.28</td><td>16/30</td></tr>
 <tr><td>UCI HAR</td><td>CNN-LSTM – RF</td><td>-1.57</td><td>[-3.95, +0.77]</td><td>0.146</td><td>-0.31</td><td>10/30</td></tr>
 <tr><td>UCI HAR</td><td>CNN-LSTM – SVM</td><td>-2.40</td><td>[-4.69, -0.19]</td><td>0.191</td><td>-0.28</td><td>15/30</td></tr>
-<tr class="rule"><td>WISDM</td><td>1D-CNN – LR</td><td>-2.71</td><td>[-4.58, -1.14]</td><td>0.010</td><td>-0.41</td><td>19/51</td></tr>
-<tr><td>WISDM</td><td>1D-CNN – RF</td><td>-4.79</td><td>[-6.88, -3.09]</td><td>&lt;0.001</td><td>-0.81</td><td>11/51</td></tr>
+<tr class="rule"><td>WISDM</td><td>1D-CNN – LR</td><td>-2.50</td><td>[-4.29, -1.05]</td><td>0.009</td><td>-0.42</td><td>18/51</td></tr>
+<tr><td>WISDM</td><td>1D-CNN – RF</td><td>-4.59</td><td>[-6.61, -2.97]</td><td>&lt;0.001</td><td>-0.81</td><td>11/51</td></tr>
 <tr><td>WISDM</td><td>1D-CNN – SVM</td><td>-4.89</td><td>[-6.61, -3.43]</td><td>&lt;0.001</td><td>-0.88</td><td>9/51</td></tr>
-<tr><td>WISDM</td><td>CNN-LSTM – LR</td><td>-2.06</td><td>[-3.98, -0.48]</td><td>0.107</td><td>-0.26</td><td>25/51</td></tr>
-<tr><td>WISDM</td><td>CNN-LSTM – RF</td><td>-4.14</td><td>[-6.26, -2.44]</td><td>&lt;0.001</td><td>-0.75</td><td>11/51</td></tr>
+<tr><td>WISDM</td><td>CNN-LSTM – LR</td><td>-1.85</td><td>[-3.69, -0.37]</td><td>0.105</td><td>-0.26</td><td>22/51</td></tr>
+<tr><td>WISDM</td><td>CNN-LSTM – RF</td><td>-3.94</td><td>[-6.02, -2.34]</td><td>&lt;0.001</td><td>-0.73</td><td>11/51</td></tr>
 <tr><td>WISDM</td><td>CNN-LSTM – SVM</td><td>-4.24</td><td>[-6.00, -2.73]</td><td>&lt;0.001</td><td>-0.79</td><td>11/51</td></tr>
 </tbody></table></div>
 <p><b>Per-class behaviour.</b> On UCI HAR the deep model is better on the dynamic activities (walking, stairs: +1.3 to +2.3 F1 points) but worse on sitting and standing (−4.9 and −4.5; Table VI, Fig. 3): the 1D-CNN labels 15% of sitting windows as standing and 16% of standing windows as sitting, versus 12% and 9% for the SVM. The handcrafted mean/gravity features encode device orientation explicitly, which separates these two static postures. On WISDM the hardest classes are the eating activities (sandwich, chips, soup, pasta, drinking; F1 22–58%), which are confused with each other (e.g. 20% of sandwich windows are predicted as chips by RF), together with walking vs. stairs and sitting vs. standing.</p>
@@ -192,24 +193,24 @@ a { color: inherit; text-decoration: none; }
 <tr><td>UCI HAR</td><td>sitting</td><td>87.9</td><td>83.0</td><td>-4.9</td></tr>
 <tr><td>UCI HAR</td><td>standing</td><td>89.1</td><td>84.6</td><td>-4.5</td></tr>
 <tr><td>UCI HAR</td><td>laying</td><td>98.3</td><td>98.9</td><td>+0.6</td></tr>
-<tr class="rule"><td>WISDM</td><td>walking</td><td>74.3</td><td>72.7</td><td>-1.6</td></tr>
-<tr><td>WISDM</td><td>jogging</td><td>96.5</td><td>91.4</td><td>-5.1</td></tr>
-<tr><td>WISDM</td><td>stairs</td><td>65.3</td><td>63.1</td><td>-2.1</td></tr>
-<tr><td>WISDM</td><td>sitting</td><td>54.5</td><td>47.4</td><td>-7.1</td></tr>
-<tr><td>WISDM</td><td>standing</td><td>62.5</td><td>60.2</td><td>-2.2</td></tr>
-<tr><td>WISDM</td><td>typing</td><td>74.0</td><td>67.3</td><td>-6.7</td></tr>
-<tr><td>WISDM</td><td>teeth</td><td>87.7</td><td>84.1</td><td>-3.6</td></tr>
-<tr><td>WISDM</td><td>soup</td><td>57.6</td><td>50.6</td><td>-6.9</td></tr>
-<tr><td>WISDM</td><td>chips</td><td>42.1</td><td>41.6</td><td>-0.5</td></tr>
-<tr><td>WISDM</td><td>pasta</td><td>53.5</td><td>50.4</td><td>-3.1</td></tr>
-<tr><td>WISDM</td><td>drinking</td><td>52.1</td><td>45.4</td><td>-6.7</td></tr>
-<tr><td>WISDM</td><td>sandwich</td><td>25.9</td><td>21.9</td><td>-4.0</td></tr>
-<tr><td>WISDM</td><td>kicking</td><td>75.5</td><td>70.9</td><td>-4.6</td></tr>
-<tr><td>WISDM</td><td>catch</td><td>75.6</td><td>76.2</td><td>+0.6</td></tr>
-<tr><td>WISDM</td><td>dribbling</td><td>81.0</td><td>76.4</td><td>-4.5</td></tr>
-<tr><td>WISDM</td><td>writing</td><td>76.8</td><td>71.5</td><td>-5.3</td></tr>
-<tr><td>WISDM</td><td>clapping</td><td>88.7</td><td>82.9</td><td>-5.8</td></tr>
-<tr><td>WISDM</td><td>folding</td><td>71.7</td><td>70.2</td><td>-1.5</td></tr>
+<tr class="rule"><td>WISDM</td><td>walking</td><td>74.2</td><td>72.7</td><td>-1.5</td></tr>
+<tr><td>WISDM</td><td>jogging</td><td>95.5</td><td>91.4</td><td>-4.1</td></tr>
+<tr><td>WISDM</td><td>stairs</td><td>65.7</td><td>63.1</td><td>-2.6</td></tr>
+<tr><td>WISDM</td><td>sitting</td><td>53.3</td><td>47.4</td><td>-5.9</td></tr>
+<tr><td>WISDM</td><td>standing</td><td>65.7</td><td>60.2</td><td>-5.4</td></tr>
+<tr><td>WISDM</td><td>typing</td><td>74.5</td><td>67.3</td><td>-7.2</td></tr>
+<tr><td>WISDM</td><td>teeth</td><td>85.9</td><td>84.1</td><td>-1.8</td></tr>
+<tr><td>WISDM</td><td>soup</td><td>57.0</td><td>50.6</td><td>-6.3</td></tr>
+<tr><td>WISDM</td><td>chips</td><td>42.5</td><td>41.6</td><td>-0.9</td></tr>
+<tr><td>WISDM</td><td>pasta</td><td>52.6</td><td>50.4</td><td>-2.2</td></tr>
+<tr><td>WISDM</td><td>drinking</td><td>51.2</td><td>45.4</td><td>-5.8</td></tr>
+<tr><td>WISDM</td><td>sandwich</td><td>25.3</td><td>21.9</td><td>-3.4</td></tr>
+<tr><td>WISDM</td><td>kicking</td><td>75.0</td><td>70.9</td><td>-4.1</td></tr>
+<tr><td>WISDM</td><td>catch</td><td>74.9</td><td>76.2</td><td>+1.3</td></tr>
+<tr><td>WISDM</td><td>dribbling</td><td>80.8</td><td>76.4</td><td>-4.4</td></tr>
+<tr><td>WISDM</td><td>writing</td><td>76.4</td><td>71.5</td><td>-4.9</td></tr>
+<tr><td>WISDM</td><td>clapping</td><td>88.4</td><td>82.9</td><td>-5.5</td></tr>
+<tr><td>WISDM</td><td>folding</td><td>70.9</td><td>70.2</td><td>-0.7</td></tr>
 </tbody></table></div>
 <figure class="span"><img src="../figures/fig_cm_uci.svg" alt="confusion matrices UCI HAR" style="width:85%">
 <figcaption>Fig. 3. Row-normalised confusion matrices (%) on UCI HAR, subject-wise, averaged over seeds: SVM (left) and 1D-CNN (right). The main error for both is sitting ↔ standing.</figcaption></figure>
@@ -225,12 +226,31 @@ a { color: inherit; text-decoration: none; }
 <tr><td>UCI HAR</td><td>LR</td><td>91.98±0.30</td><td>93.16±0.44</td><td>94.77±0.54</td></tr>
 <tr><td>UCI HAR</td><td>RF</td><td>92.14±0.43</td><td>92.80±0.34</td><td>93.32±0.35</td></tr>
 <tr><td>UCI HAR</td><td>SVM</td><td>92.49±0.27</td><td>93.37±0.34</td><td>94.08±0.39</td></tr>
-<tr><td>UCI HAR</td><td>1D-CNN</td><td>92.42±0.62</td><td>92.81±0.90</td><td>–</td></tr>
-<tr><td>UCI HAR</td><td>CNN-LSTM</td><td>91.65±1.28</td><td>91.52±1.08</td><td>–</td></tr>
+<tr><td>UCI HAR</td><td>1D-CNN</td><td>92.42±0.62</td><td>92.81±0.90</td><td>92.60±1.14</td></tr>
+<tr><td>UCI HAR</td><td>CNN-LSTM</td><td>92.01±1.11</td><td>91.52±1.08</td><td>92.17</td></tr>
 </tbody></table></div>
 <figure class="span"><img src="../figures/fig_window.svg" alt="window length" style="width:50%">
 <figcaption>Fig. 4. Subject-wise macro-F1 vs. window length (error bars: std over seeds).</figcaption></figure>
-<p>The model-size and latency analysis (CNN width <i>k</i> ∈ {8, …, 128}, Table VIII) is still running and will be reported in the final version.</p>
+<p><b>Model size and latency.</b> Table VIII and Fig. 5 report size and single-thread CPU latency per window. The deep models are compact: the 1D-CNN with <i>k</i> = 64 has 45k parameters (175 KB) and needs 0.7–0.9 ms per window, and even <i>k</i> = 8 (1.1k parameters, 4 KB) remains usable. The classical pipelines are dominated by feature extraction (28–71 ms per window in our NumPy/SciPy implementation), and RF is very large (11.9 MB on UCI HAR and 955 MB on WISDM, because fully grown trees on 10<sup>5</sup> windows have 4.8 million nodes). LR is the smallest classical model (11–15 KB). How macro-F1 changes with CNN width is still being computed and will be added in the final version.
+</p>
+<div class="tbl span">
+<div class="tcap">Table VIII<b>Model size and single-thread CPU latency per window (batch size 1; classical models include feature extraction) with subject-wise macro-F1 (%). For RF, “parameters” is the number of tree nodes.</b></div>
+<table>
+<thead><tr><th>Data</th><th>Model</th><th>Parameters</th><th>Size (KB)</th><th>Latency (ms)</th><th>Macro-F1</th></tr></thead>
+<tbody>
+<tr><td>UCI HAR</td><td>LR</td><td>1,284</td><td>11.1</td><td>41.40</td><td>93.16±0.44</td></tr>
+<tr><td>UCI HAR</td><td>RF</td><td>108,588</td><td>11,945.6</td><td>70.52</td><td>92.80±0.34</td></tr>
+<tr><td>UCI HAR</td><td>SVM</td><td>219,006</td><td>4,799.4</td><td>44.40</td><td>93.37±0.34</td></tr>
+<tr><td>UCI HAR</td><td>1D-CNN (<i>k</i>=64)</td><td>44,806</td><td>175.0</td><td>0.85</td><td>92.81±0.90</td></tr>
+<tr><td>UCI HAR</td><td>CNN-LSTM</td><td>57,414</td><td>224.3</td><td>1.69</td><td>91.52±1.08</td></tr>
+<tr class="rule"><td>WISDM</td><td>LR</td><td>2,574</td><td>14.6</td><td>33.98</td><td>64.62±0.30</td></tr>
+<tr><td>WISDM</td><td>RF</td><td>4,814,148</td><td>977,963.7</td><td>66.87</td><td>67.21±0.43</td></tr>
+<tr><td>WISDM</td><td>SVM</td><td>160,018</td><td>4,614.3</td><td>27.85</td><td>66.97</td></tr>
+<tr><td>WISDM</td><td>1D-CNN (<i>k</i>=64)</td><td>44,626</td><td>174.3</td><td>0.73</td><td>62.96</td></tr>
+<tr><td>WISDM</td><td>CNN-LSTM</td><td>57,234</td><td>223.6</td><td>1.11</td><td>63.57</td></tr>
+</tbody></table></div>
+<figure class="span"><img src="../figures/fig_size.svg" alt="size vs F1">
+<figcaption>Fig. 5. Subject-wise macro-F1 vs. model size (log scale). Circles: 1D-CNN with different widths <i>k</i>; squares: classical models; triangle: CNN-LSTM.</figcaption></figure>
 
 
 <h2>VI. Discussion</h2>
@@ -238,10 +258,10 @@ a { color: inherit; text-decoration: none; }
 <p><b>Why did deep learning not win?</b> Earlier reports of CNNs beating handcrafted features [7], [8] mostly used the official UCI HAR split or random splits and tuned hyperparameters. In our controlled comparison, with hyperparameters fixed in advance, the deep models were on par on UCI HAR and worse on WISDM. With only 24–41 training subjects per fold, the networks seem to fit subject-specific movement styles that do not transfer, whereas engineered statistics (means, energies, spectral ratios) are more invariant across people; the lower worst-subject scores of the deep models (Table II) point in the same direction. On WISDM the deep models were also handicapped by the short 20-Hz windows (51 samples) and by the eating activities, which differ mainly in subtle wrist orientation. This does not show that deep models <i>cannot</i> win — larger models, data augmentation or subject-adversarial training might — but that the advantage is not automatic.</p>
 <p><b>Practical implications.</b> For deployment to unseen users, the cheaper handcrafted pipeline is a strong default; between-subject variability (per-subject macro-F1 from about 60% to 100% on UCI HAR, Fig. 2) is a bigger problem than the choice of classifier, which motivates personalisation or domain adaptation.</p>
 <h3>Threats to validity</h3>
-<p><i>Internal:</i> hyperparameters were fixed rather than tuned (a nested search might help the deep models more than the classical ones); the Nyström SVM is an approximation of the exact kernel SVM; the WISDM accelerometer and gyroscope streams were aligned by sample index, not by timestamp. <i>Construct:</i> macro-F1 over windows ignores temporal smoothing across consecutive windows; latency was measured on a laptop CPU, not on a phone or watch. <i>Statistical conclusion:</i> WISDM results use three seeds (one seed for the deep random-split runs) because of CPU limits; tests use subjects as units (<i>n</i> = 30/51), and several pairwise tests were run without multiple-comparison correction, although the main WISDM conclusions hold at <i>p</i> &lt; 0.001. <i>External:</i> only two datasets, laboratory-like recordings, one smartphone position and one watch model; results may differ for free-living data.</p>
+<p><i>Internal:</i> hyperparameters were fixed rather than tuned (a nested search might help the deep models more than the classical ones); the Nyström SVM is an approximation of the exact kernel SVM; the WISDM accelerometer and gyroscope streams were aligned by sample index, not by timestamp. <i>Construct:</i> macro-F1 over windows ignores temporal smoothing across consecutive windows; latency was measured on a laptop CPU (while other experiments were running), not on a phone or watch, and the feature extraction is unoptimised NumPy/SciPy code, which overstates the classical models’ latency. <i>Statistical conclusion:</i> WISDM results use three seeds (one seed for the deep random-split runs) because of CPU limits; tests use subjects as units (<i>n</i> = 30/51), and several pairwise tests were run without multiple-comparison correction, although the main WISDM conclusions hold at <i>p</i> &lt; 0.001. <i>External:</i> only two datasets, laboratory-like recordings, one smartphone position and one watch model; results may differ for free-living data.</p>
 
 <h2>VII. Conclusion and Future Work</h2>
-<p>On two public HAR datasets, a random window-level split inflated macro-F1 for all five models (by up to 18.7 points), confirming H1. Under subject-independent evaluation, end-to-end deep models did not outperform handcrafted features: they were statistically equivalent on UCI HAR and significantly worse on the 18-class WISDM smartwatch data, so H2 was rejected. Longer windows helped the classical models, and handcrafted pipelines were competitive in model size and latency. HAR studies should report subject-wise results as the primary protocol. Future work: nested hyperparameter tuning, leave-one-subject-out evaluation, data augmentation and subject-adversarial/domain-adaptive training, hybrid feature + deep models, and on-device latency measurements.</p>
+<p>On two public HAR datasets, a random window-level split inflated macro-F1 for all five models (by up to 18.7 points), confirming H1. Under subject-independent evaluation, end-to-end deep models did not outperform handcrafted features: they were statistically equivalent on UCI HAR and significantly worse on the 18-class WISDM smartwatch data, so H2 was rejected. Longer windows helped the classical models. In deployment terms the trade-off is reversed: the compact CNNs were the smallest and fastest models, so the accuracy advantage of handcrafted features must be weighed against the cost of feature extraction and, for RF, model size. HAR studies should report subject-wise results as the primary protocol. Future work: nested hyperparameter tuning, leave-one-subject-out evaluation, data augmentation and subject-adversarial/domain-adaptive training, hybrid feature + deep models, and on-device latency measurements.</p>
 
 <div class="statement">
 <h2>Data and Code Availability</h2>
