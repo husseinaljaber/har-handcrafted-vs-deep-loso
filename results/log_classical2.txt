@@ -1,0 +1,4 @@
+wisdm_w2.56_random_LR_s0                      acc=0.7165 F1=0.7124 (415.5s)
+wisdm_w2.56_subject_RF_s0                     acc=0.6727 F1=0.6751 (733.0s)
+wisdm_w2.56_random_RF_s0                      acc=0.8628 F1=0.8623 (737.9s)
+wisdm_w2.56_subject_SVM_s0                    acc=0.6725 F1=0.6697 (3985.0s)

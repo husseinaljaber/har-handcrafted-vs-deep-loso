@@ -26,7 +26,7 @@ LABEL = {"LR": "LR", "RF": "RF", "SVM": "SVM", "CNN": "1D-CNN", "CNNLSTM": "CNN-
 DSNAME = {"uci": "UCI HAR", "wisdm": "WISDM"}
 TAG = re.compile(r"(uci|wisdm)_w([\d.]+)_(subject|random)_([A-Z]+)(?:_k(\d+))?_s(\d+)")
 W = "2.56"
-plt.rcParams.update({"svg.fonttype": "none", "font.size": 8, "axes.titlesize": 8, "figure.dpi": 200,
+plt.rcParams.update({"svg.fonttype": "none", "font.size": 8, "axes.titlesize": 8, "figure.dpi": 200, "xtick.labelsize": 7, "ytick.labelsize": 7,
                      "savefig.bbox": "tight", "font.family": ["Arial", "DejaVu Sans"]})
 _gt = {}
 
@@ -103,7 +103,8 @@ def main():
             gap = (r.f1.mean() - sb.f1.mean()) if len(r) else np.nan
             rcell = fmt(r.f1.mean(), r.f1.std()) if len(r) else "--"
             lines.append(f"{LABEL[m]} & {len(sb)}/{len(r)} & {rcell} & {fmt(sb.acc.mean(), sb.acc.std())} & "
-                         f"{fmt(sb.f1.mean(), sb.f1.std())} & {fmt(sb.subj_min.mean(), np.nan, 1)} & {100*gap:.2f} \\\\")
+                         f"{fmt(sb.f1.mean(), sb.f1.std())} & {fmt(sb.subj_min.mean(), np.nan, 1)} & "
+                         f"{'--' if np.isnan(gap) else f'{100*gap:.2f}'} \\\\")
             S[f"{ds}_{m}"] = dict(rand_f1=r.f1.mean() if len(r) else None, subj_f1=sb.f1.mean(), subj_f1_sd=sb.f1.std(),
                                   subj_acc=sb.acc.mean(), gap=gap, n_seeds=len(sb), n_seeds_random=len(r),
                                   worst_subject=sb.subj_min.mean(), subj_std=sb.subj_std.mean())
@@ -203,9 +204,10 @@ def main():
     # ---------------- Window size ----------------
     wdf = df[(df.protocol == "subject") & (df.width == 64)]
     lines = []
-    fig, axes = plt.subplots(1, len(datasets), figsize=(7.0, 2.0))
+    wds = [d for d in datasets if wdf[wdf.dataset == d].window.nunique() > 1]
+    fig, axes = plt.subplots(1, len(wds), figsize=(3.5 * len(wds), 2.0))
     axes = np.atleast_1d(axes)
-    for ax, ds in zip(axes, datasets):
+    for ax, ds in zip(axes, wds):
         for m in models:
             g = wdf[(wdf.dataset == ds) & (wdf.model == m)].groupby("window").f1
             if g.ngroups < 2:
@@ -250,7 +252,7 @@ def main():
         bc, bd = stat[ds].get("best_classical"), stat[ds].get("best_deep")
         if not (bc and bd):
             continue
-        fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.0) if n <= 6 else (7.0, 3.5))
+        fig, axes = plt.subplots(1, 2, figsize=(6.0, 2.6) if n <= 6 else (7.0, 3.5))
         for ax, m in zip(axes, (bc, bd)):
             cm = pcs[m][0]
             ax.imshow(cm, cmap="Blues", vmin=0, vmax=1)

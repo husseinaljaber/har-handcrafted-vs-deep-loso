@@ -50,9 +50,13 @@ def find_browser():
 
 def main():
     html = open(os.path.join(HERE, "paper.template.html"), encoding="utf-8").read()
-    html = html.replace("{{BODY}}", open(os.path.join(HERE, "body.html"), encoding="utf-8").read())
+    html = html.replace("{{BODY}}", "".join(open(os.path.join(HERE, f), encoding="utf-8").read() for f in ("body_part1.html", "body_part2.html")))
     html = html.replace("{{ABSTRACT}}", open(os.path.join(HERE, "abstract.html"), encoding="utf-8").read().strip())
     html = html.replace("{{REPO_URL}}", open(os.path.join(HERE, "repo_url.txt"), encoding="utf-8").read().strip())
+    html = html.replace("{{WIN_W}}", open(os.path.join(HERE, "win_w.txt")).read().strip())
+    for key in ("WINDOW_DEEP", "SIZE_SECTION"):
+        f = os.path.join(HERE, key.lower() + ".html")
+        html = html.replace("{{" + key + "}}", open(f, encoding="utf-8").read() if os.path.exists(f) else "")
     html = re.sub(r"\{\{TABLE:(\w+)\}\}", lambda m: tex_rows_to_html(os.path.join(TAB, m.group(1) + ".tex")), html)
     out_html = os.path.join(HERE, "paper.html")
     open(out_html, "w", encoding="utf-8").write(html)

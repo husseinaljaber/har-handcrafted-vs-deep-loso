@@ -23,11 +23,12 @@ p { margin: 0; text-indent: 1em; }
 p.noind { text-indent: 0; }
 ul, ol { margin: 2pt 0 2pt 0; padding-left: 1.4em; }
 li { margin-bottom: 1pt; }
-.span { column-span: all; margin: 6pt 0 8pt; }
-figure { margin: 6pt 0 8pt; break-inside: avoid; text-align: center; }
+.span { column-span: all; display: block; margin: 6pt 0 8pt; }
+figure { margin: 6pt 0 8pt; break-inside: avoid; text-align: center; display: block; }
 figure img { width: 100%; }
 figcaption { font-size: 8pt; text-align: justify; margin-top: 3pt; }
-.tbl { break-inside: avoid; margin: 6pt 0 8pt; }
+.tbl { break-inside: avoid; display: block; margin: 6pt 0 8pt; }
+.tbl table, .tbl tr { break-inside: avoid; }
 .tcap { font-size: 8pt; text-align: center; font-variant: small-caps; margin-bottom: 3pt; }
 .tcap b { font-variant: normal; font-weight: normal; display: block; }
 table { border-collapse: collapse; width: 100%; font-size: 7.5pt; line-height: 1.15; }
@@ -45,6 +46,7 @@ td.grp { font-style: italic; text-align: left; padding-top: 2pt; }
 .small { font-size: 8.5pt; }
 .statement p { font-size: 8.5pt; text-indent: 0; margin-bottom: 3pt; }
 a { color: inherit; text-decoration: none; }
+.tbl.span, figure.span { display: block; column-span: all; }
 </style>
 </head>
 <body>

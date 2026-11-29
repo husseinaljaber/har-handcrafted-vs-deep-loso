@@ -1,0 +1,129 @@
+<h2>IV. Experimental Setup</h2>
+<p><b>Data.</b> UCI HAR [3], [28]: 10 299 windows of 2.56 s from 30 subjects (19–48 years), six activities (walking, walking upstairs, walking downstairs, sitting, standing, laying), smartphone on the waist, 50 Hz, nine channels. WISDM [4], [29]: 130 931 windows of 2.56 s from 51 subjects, 18 activities (locomotion, sports, eating, hand-oriented activities; about 3 min each), LG G Watch on the dominant wrist, 20 Hz, six channels. Classes are nearly balanced in both datasets (largest/smallest class ratio 1.38 for UCI HAR and 1.10 for WISDM); macro-F1 is nevertheless the primary metric. Both datasets are licensed CC BY 4.0 and were downloaded from the official UCI repository on 29 November 2026. Table I summarises the design.</p>
+<div class="tbl">
+<div class="tcap">Table I<b>Experimental design (independent, dependent and controlled variables)</b></div>
+<table>
+<thead><tr><th>Variable</th><th>Levels / setting</th></tr></thead>
+<tbody>
+<tr><td>Model (indep.)</td><td>LR (baseline), RF, SVM; 1D-CNN, CNN-LSTM</td></tr>
+<tr><td>Protocol (indep.)</td><td>subject-wise 5-fold; random 5-fold (leaky)</td></tr>
+<tr><td>Window (indep.)</td><td>1.28, 2.56, 5.12 s (50% overlap)</td></tr>
+<tr><td>CNN width (indep.)</td><td><i>k</i> ∈ {8, 16, 32, 64, 128}</td></tr>
+<tr><td>Metrics (dep.)</td><td>accuracy, macro-F1, per-class F1, size, latency</td></tr>
+<tr><td>Controlled</td><td>same windows/folds/seeds for all models; fixed<br>hyperparameters; same CPU</td></tr>
+<tr><td>Repetitions</td><td>UCI HAR: 5 seeds; WISDM: 3 seeds (deep random: 1)</td></tr>
+</tbody></table></div>
+<p><b>Repetitions.</b> Each configuration was repeated with different seeds (repeated 5-fold cross-validation): five seeds on UCI HAR and three on WISDM (one seed for the leaky random split of the deep models on WISDM, and three seeds for the window-length and model-size analyses), because WISDM has 13× more windows and all experiments ran on a CPU. The number of completed seeds is reported next to every result. <b>Hardware/software.</b> Intel Core i5-10300H (4 cores), 8 GB RAM, no GPU; Python 3.13, NumPy 2.5, SciPy 1.18, scikit-learn 1.9, PyTorch 2.14.</p>
+
+<h2>V. Results</h2>
+<h3>A. Random vs. subject-wise split (RQ1)</h3>
+<p>Table II and Fig. 1 show that every model scores higher under the random split. On UCI HAR the inflation is 3.1–5.4 macro-F1 points; on WISDM it reaches 15.3 points for the 1D-CNN and 18.7 points for RF, whose random-split score of 86.2% falls to 67.5% for unseen subjects. Table III confirms at the subject level that the difference is significant for every model (Wilcoxon <i>p</i> &lt; 0.001) with very large effect sizes (<i>r</i><sub>rb</sub> ≥ 0.90). The ranking of models also changes: under the random split RF is the best model on both datasets, whereas under the subject-wise split it is not the best on either. <b>H1 is supported.</b></p>
+<div class="tbl span">
+<div class="tcap">Table II<b>Main results at <i>L</i> = 2.56 s (%, mean ± std over seeds). Seeds = subject-wise / random runs. Worst subj. = lowest per-subject macro-F1 (mean over seeds). Gap = random − subject-wise macro-F1.</b></div>
+<table>
+<thead><tr><th rowspan="2">Model</th><th rowspan="2">Seeds</th><th>Random 5-fold</th><th colspan="3">Subject-wise 5-fold (main protocol)</th><th rowspan="2">Gap</th></tr>
+<tr><th>Macro-F1</th><th>Accuracy</th><th>Macro-F1</th><th>Worst subj.</th></tr></thead>
+<tbody>
+{{TABLE:main}}
+</tbody></table></div>
+<figure class="span"><img src="../figures/fig_protocols.svg" alt="protocol comparison">
+<figcaption>Fig. 1. Macro-F1 of each model under the random (leaky) and the subject-wise split (error bars: std over seeds). The gap is much larger on WISDM (18 activities, wrist-worn watch).</figcaption></figure>
+<div class="tbl">
+<div class="tcap">Table III<b>Leakage effect per subject: random − subject-wise macro-F1 (points), 95% bootstrap CI, Wilcoxon <i>p</i> and rank-biserial <i>r</i><sub>rb</sub></b></div>
+<table>
+<thead><tr><th>Data</th><th>Model</th><th>Δ</th><th>95% CI</th><th><i>p</i></th><th><i>r</i><sub>rb</sub></th></tr></thead>
+<tbody>
+{{TABLE:leak}}
+</tbody></table></div>
+
+<h3>B. Handcrafted features vs. deep learning (RQ2)</h3>
+<p>Under the subject-wise protocol the deep models did <i>not</i> outperform the handcrafted pipelines (Table II, Fig. 2). On UCI HAR all five models lie between 91.5% and 93.4% macro-F1, and the Friedman test finds no significant difference (χ² = 6.3, <i>p</i> = 0.18; Table IV). No pairwise deep-vs-classical comparison is significant (Table V); the bootstrap interval for CNN-LSTM vs. SVM (−2.40 points) excludes zero while the Wilcoxon test does not reject (<i>p</i> = 0.19), i.e. the mean difference is driven by a few subjects. On WISDM the differences are clear (χ² = 55.5, <i>p</i> &lt; 0.001): SVM (average rank 2.00) and RF (2.24) are significantly better than the 1D-CNN (3.84) and CNN-LSTM (3.47), since the rank differences exceed the Nemenyi CD of 0.85. The 1D-CNN loses to SVM by 4.9 points (<i>r</i><sub>rb</sub> = −0.88) and is worse for 42 of the 51 subjects. <b>H2 is not supported</b>; on WISDM the opposite direction is significant.</p>
+<figure class="span"><img src="../figures/fig_subjects.svg" alt="per-subject distributions">
+<figcaption>Fig. 2. Distribution of per-subject macro-F1 under the subject-wise protocol (dots: subjects, averaged over seeds; triangles: means). Between-subject variation is far larger than between-model variation.</figcaption></figure>
+<div class="tbl">
+<div class="tcap">Table IV<b>Friedman test over subjects (subject-wise): average ranks (lower is better), χ², <i>p</i> and Nemenyi CD</b></div>
+<table>
+<thead><tr><th>Data</th><th>LR</th><th>RF</th><th>SVM</th><th>CNN</th><th>C-L</th><th>χ²</th><th><i>p</i></th><th>CD</th></tr></thead>
+<tbody>
+{{TABLE:friedman}}
+</tbody></table></div>
+<div class="tbl">
+<div class="tcap">Table V<b>Deep − classical per-subject macro-F1 (points), subject-wise: 95% bootstrap CI, Wilcoxon <i>p</i>, <i>r</i><sub>rb</sub> and number of subjects where the deep model wins</b></div>
+<table>
+<thead><tr><th>Data</th><th>Comparison</th><th>Δ</th><th>95% CI</th><th><i>p</i></th><th><i>r</i><sub>rb</sub></th><th>Wins</th></tr></thead>
+<tbody>
+{{TABLE:stats}}
+</tbody></table></div>
+<p><b>Per-class behaviour.</b> On UCI HAR the deep model is better on the dynamic activities (walking, stairs: +1.3 to +2.3 F1 points) but worse on sitting and standing (−4.9 and −4.5; Table VI, Fig. 3): the 1D-CNN labels 15% of sitting windows as standing and 16% of standing windows as sitting, versus 12% and 9% for the SVM. The handcrafted mean/gravity features encode device orientation explicitly, which separates these two static postures. On WISDM the hardest classes are the eating activities (sandwich, chips, soup, pasta, drinking; F1 22–58%), which are confused with each other (e.g. 20% of sandwich windows are predicted as chips by RF), together with walking vs. stairs and sitting vs. standing.</p>
+<div class="tbl">
+<div class="tcap">Table VI<b>Per-class F1 (%), subject-wise: best classical vs. best deep model (UCI HAR: SVM vs. 1D-CNN; WISDM: RF vs. CNN-LSTM)</b></div>
+<table>
+<thead><tr><th>Data</th><th>Class</th><th>Classical</th><th>Deep</th><th>Δ</th></tr></thead>
+<tbody>
+{{TABLE:perclass}}
+</tbody></table></div>
+<figure class="span"><img src="../figures/fig_cm_uci.svg" alt="confusion matrices UCI HAR" style="width:85%">
+<figcaption>Fig. 3. Row-normalised confusion matrices (%) on UCI HAR, subject-wise, averaged over seeds: SVM (left) and 1D-CNN (right). The main error for both is sitting ↔ standing.</figcaption></figure>
+
+<h3>C. Window length and model size (RQ3)</h3>
+<p>Longer windows improve the classical models on UCI HAR (Table VII, Fig. 4): from 1.28 s to 5.12 s, macro-F1 rises by 2.8 points for LR, 1.6 for SVM and 1.2 for RF (Wilcoxon <i>p</i> &lt; 0.003 for all three). {{WINDOW_DEEP}} <b>H3 is partly supported</b> (see also the size analysis below).</p>
+<div class="tbl">
+<div class="tcap">Table VII<b>Effect of window length on subject-wise macro-F1 (%, mean ± std over seeds)</b></div>
+<table>
+<thead><tr><th>Data</th><th>Model</th><th>1.28 s</th><th>2.56 s</th><th>5.12 s</th></tr></thead>
+<tbody>
+{{TABLE:window}}
+</tbody></table></div>
+<figure class="span"><img src="../figures/fig_window.svg" alt="window length" style="width:{{WIN_W}}">
+<figcaption>Fig. 4. Subject-wise macro-F1 vs. window length (error bars: std over seeds).</figcaption></figure>
+{{SIZE_SECTION}}
+
+<h2>VI. Discussion</h2>
+<p><b>Protocol dominates.</b> The difference between the two evaluation protocols (up to 18.7 points) is several times larger than the difference between the best and worst model under the correct protocol (1.9 points on UCI HAR, 4.6 on WISDM). A random split mainly measures how well a model recognises <i>known</i> people: RF, which can memorise fine-grained subject-specific feature values, benefits most from leakage and drops most on unseen subjects. This agrees with Saeb et al. [12] and Lockhart and Weiss [13], and explains why many random-split studies report 95–99% accuracy on UCI HAR [7], [8].</p>
+<p><b>Why did deep learning not win?</b> Earlier reports of CNNs beating handcrafted features [7], [8] mostly used the official UCI HAR split or random splits and tuned hyperparameters. In our controlled comparison, with hyperparameters fixed in advance, the deep models were on par on UCI HAR and worse on WISDM. With only 24–41 training subjects per fold, the networks seem to fit subject-specific movement styles that do not transfer, whereas engineered statistics (means, energies, spectral ratios) are more invariant across people; the lower worst-subject scores of the deep models (Table II) point in the same direction. On WISDM the deep models were also handicapped by the short 20-Hz windows (51 samples) and by the eating activities, which differ mainly in subtle wrist orientation. This does not show that deep models <i>cannot</i> win — larger models, data augmentation or subject-adversarial training might — but that the advantage is not automatic.</p>
+<p><b>Practical implications.</b> For deployment to unseen users, the cheaper handcrafted pipeline is a strong default; between-subject variability (per-subject macro-F1 from about 60% to 100% on UCI HAR, Fig. 2) is a bigger problem than the choice of classifier, which motivates personalisation or domain adaptation.</p>
+<h3>Threats to validity</h3>
+<p><i>Internal:</i> hyperparameters were fixed rather than tuned (a nested search might help the deep models more than the classical ones); the Nyström SVM is an approximation of the exact kernel SVM; the WISDM accelerometer and gyroscope streams were aligned by sample index, not by timestamp. <i>Construct:</i> macro-F1 over windows ignores temporal smoothing across consecutive windows; latency was measured on a laptop CPU, not on a phone or watch. <i>Statistical conclusion:</i> WISDM results use three seeds (one seed for the deep random-split runs) because of CPU limits; tests use subjects as units (<i>n</i> = 30/51), and several pairwise tests were run without multiple-comparison correction, although the main WISDM conclusions hold at <i>p</i> &lt; 0.001. <i>External:</i> only two datasets, laboratory-like recordings, one smartphone position and one watch model; results may differ for free-living data.</p>
+
+<h2>VII. Conclusion and Future Work</h2>
+<p>On two public HAR datasets, a random window-level split inflated macro-F1 for all five models (by up to 18.7 points), confirming H1. Under subject-independent evaluation, end-to-end deep models did not outperform handcrafted features: they were statistically equivalent on UCI HAR and significantly worse on the 18-class WISDM smartwatch data, so H2 was rejected. Longer windows helped the classical models, and handcrafted pipelines were competitive in model size and latency. HAR studies should report subject-wise results as the primary protocol. Future work: nested hyperparameter tuning, leave-one-subject-out evaluation, data augmentation and subject-adversarial/domain-adaptive training, hybrid feature + deep models, and on-device latency measurements.</p>
+
+<div class="statement">
+<h2>Data and Code Availability</h2>
+<p>Code, experiment log (results/runs.jsonl), out-of-fold predictions of every run, and the scripts that generate all tables and figures are available at <a href="{{REPO_URL}}">{{REPO_URL}}</a> (MIT license); <span style="white-space:nowrap">bash run_all.sh</span> reproduces the study. The datasets are available from the UCI repository [28], [29] under CC BY 4.0 and are not redistributed.</p>
+<h2>AI Use Statement</h2>
+<p>A generative AI assistant (Claude, Anthropic) was used for code writing support, for drafting and language editing of the text, and for the statistical analysis scripts. The author defined the research questions and hypotheses, checked the code, ran the experiments and verified every reported number against the generated result files, and checked every reference against its original source. The AI tool is not an author, and the author takes full responsibility for the content.</p>
+</div>
+
+<h2>References</h2>
+<div class="refs"><ol>
+<li>A. Bulling, U. Blanke, and B. Schiele, “A tutorial on human activity recognition using body-worn inertial sensors,” <i>ACM Comput. Surv.</i>, vol. 46, no. 3, pp. 33:1–33:33, 2014.</li>
+<li>O. D. Lara and M. A. Labrador, “A survey on human activity recognition using wearable sensors,” <i>IEEE Commun. Surveys Tuts.</i>, vol. 15, no. 3, pp. 1192–1209, 2013.</li>
+<li>D. Anguita, A. Ghio, L. Oneto, X. Parra, and J. L. Reyes-Ortiz, “A public domain dataset for human activity recognition using smartphones,” in <i>Proc. ESANN</i>, 2013, pp. 437–442.</li>
+<li>G. M. Weiss, K. Yoneda, and T. Hayajneh, “Smartphone and smartwatch-based biometrics using activities of daily living,” <i>IEEE Access</i>, vol. 7, pp. 133190–133202, 2019.</li>
+<li>J. B. Yang, M. N. Nguyen, P. P. San, X. L. Li, and S. Krishnaswamy, “Deep convolutional neural networks on multichannel time series for human activity recognition,” in <i>Proc. IJCAI</i>, 2015, pp. 3995–4001.</li>
+<li>W. Jiang and Z. Yin, “Human activity recognition using wearable sensors by deep convolutional neural networks,” in <i>Proc. ACM Multimedia</i>, 2015, pp. 1307–1310.</li>
+<li>C. A. Ronao and S.-B. Cho, “Human activity recognition with smartphone sensors using deep learning neural networks,” <i>Expert Syst. Appl.</i>, vol. 59, pp. 235–244, 2016.</li>
+<li>A. Ignatov, “Real-time human activity recognition from accelerometer data using convolutional neural networks,” <i>Appl. Soft Comput.</i>, vol. 62, pp. 915–922, 2018.</li>
+<li>F. J. Ordóñez and D. Roggen, “Deep convolutional and LSTM recurrent neural networks for multimodal wearable activity recognition,” <i>Sensors</i>, vol. 16, no. 1, p. 115, 2016.</li>
+<li>J. Wang, Y. Chen, S. Hao, X. Peng, and L. Hu, “Deep learning for sensor-based activity recognition: A survey,” <i>Pattern Recognit. Lett.</i>, vol. 119, pp. 3–11, 2019.</li>
+<li>K. Chen, D. Zhang, L. Yao, B. Guo, Z. Yu, and Y. Liu, “Deep learning for sensor-based human activity recognition: Overview, challenges, and opportunities,” <i>ACM Comput. Surv.</i>, vol. 54, no. 4, pp. 77:1–77:40, 2021.</li>
+<li>S. Saeb, L. Lonini, A. Jayaraman, D. C. Mohr, and K. P. Kording, “The need to approximate the use-case in clinical machine learning,” <i>GigaScience</i>, vol. 6, no. 5, pp. 1–9, 2017.</li>
+<li>J. W. Lockhart and G. M. Weiss, “Limitations with activity recognition methodology &amp; data sets,” in <i>Proc. ACM UbiComp Adjunct</i>, 2014, pp. 747–756.</li>
+<li>D. Gholamiangonabadi, N. Kiselov, and K. Grolinger, “Deep neural networks for human activity recognition with wearable sensors: Leave-one-subject-out cross-validation for model selection,” <i>IEEE Access</i>, vol. 8, pp. 133982–133994, 2020.</li>
+<li>J. L. Reyes-Ortiz, L. Oneto, A. Samà, X. Parra, and D. Anguita, “Transition-aware human activity recognition using smartphones,” <i>Neurocomputing</i>, vol. 171, pp. 754–767, 2016.</li>
+<li>J. R. Kwapisz, G. M. Weiss, and S. A. Moore, “Activity recognition using cell phone accelerometers,” <i>ACM SIGKDD Explor. Newsl.</i>, vol. 12, no. 2, pp. 74–82, 2011.</li>
+<li>O. Banos, J.-M. Galvez, M. Damas, H. Pomares, and I. Rojas, “Window size impact in human activity recognition,” <i>Sensors</i>, vol. 14, no. 4, pp. 6474–6499, 2014.</li>
+<li>S. Hochreiter and J. Schmidhuber, “Long short-term memory,” <i>Neural Comput.</i>, vol. 9, no. 8, pp. 1735–1780, 1997.</li>
+<li>N. Y. Hammerla, S. Halloran, and T. Plötz, “Deep, convolutional, and recurrent models for human activity recognition using wearables,” in <i>Proc. IJCAI</i>, 2016, pp. 1533–1540.</li>
+<li>J. Demšar, “Statistical comparisons of classifiers over multiple data sets,” <i>J. Mach. Learn. Res.</i>, vol. 7, pp. 1–30, 2006.</li>
+<li>F. Wilcoxon, “Individual comparisons by ranking methods,” <i>Biometrics Bull.</i>, vol. 1, no. 6, pp. 80–83, 1945.</li>
+<li>L. Breiman, “Random forests,” <i>Mach. Learn.</i>, vol. 45, no. 1, pp. 5–32, 2001.</li>
+<li>C. Cortes and V. Vapnik, “Support-vector networks,” <i>Mach. Learn.</i>, vol. 20, no. 3, pp. 273–297, 1995.</li>
+<li>C. K. I. Williams and M. Seeger, “Using the Nyström method to speed up kernel machines,” in <i>Adv. Neural Inf. Process. Syst. 13</i>, 2001, pp. 682–688.</li>
+<li>S. Ioffe and C. Szegedy, “Batch normalization: Accelerating deep network training by reducing internal covariate shift,” in <i>Proc. ICML</i>, 2015, pp. 448–456.</li>
+<li>F. Pedregosa <i>et al.</i>, “Scikit-learn: Machine learning in Python,” <i>J. Mach. Learn. Res.</i>, vol. 12, pp. 2825–2830, 2011.</li>
+<li>A. Paszke <i>et al.</i>, “PyTorch: An imperative style, high-performance deep learning library,” in <i>Adv. Neural Inf. Process. Syst. 32</i>, 2019, pp. 8024–8035.</li>
+<li>J. Reyes-Ortiz, D. Anguita, A. Ghio, L. Oneto, and X. Parra, “Human Activity Recognition Using Smartphones,” UCI Machine Learning Repository, 2013. [Online]. Available: https://archive.ics.uci.edu/dataset/240</li>
+<li>G. Weiss, “WISDM Smartphone and Smartwatch Activity and Biometrics Dataset,” UCI Machine Learning Repository, 2019. [Online]. Available: https://archive.ics.uci.edu/dataset/507</li>
+</ol></div>
