@@ -24,7 +24,7 @@ MODELS = ["LR", "RF", "SVM", "CNN", "CNNLSTM"]
 CLASSICAL, DEEP = ("LR", "RF", "SVM"), ("CNN", "CNNLSTM")
 LABEL = {"LR": "LR", "RF": "RF", "SVM": "SVM", "CNN": "1D-CNN", "CNNLSTM": "CNN-LSTM"}
 DSNAME = {"uci": "UCI HAR", "wisdm": "WISDM"}
-TAG = re.compile(r"(uci|wisdm)_w([\d.]+)_(subject|random)_([A-Z]+)(?:_k(\d+))?_s(\d+)")
+TAG = re.compile(r"(uci|wisdm)_w([\d.]+)_(subject|random|loso)_([A-Z]+)(?:_k(\d+))?_s(\d+)")
 W = "2.56"
 plt.rcParams.update({"svg.fonttype": "none", "font.size": 8, "axes.titlesize": 8, "figure.dpi": 200, "xtick.labelsize": 7, "ytick.labelsize": 7,
                      "savefig.bbox": "tight", "font.family": ["Arial", "DejaVu Sans"]})
@@ -86,6 +86,7 @@ def main():
     os.makedirs(TAB, exist_ok=True)
     df, preds = load_all()
     df.to_csv(os.path.join(ROOT, "results", "all_runs.csv"), index=False)
+    df = df[df.protocol != "loso"]  # LOSO runs are analysed by src/analyze_loso.py
     S = {}
     main_df = df[(df.window == 2.56) & (df.width == 64)]
     datasets = [d for d in ("uci", "wisdm") if d in set(main_df.dataset)]

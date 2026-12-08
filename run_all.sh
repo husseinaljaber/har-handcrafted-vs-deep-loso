@@ -12,7 +12,10 @@ python -m src.run_experiments --exp size   --models CNN         --datasets uci -
 python -m src.run_experiments --exp window --models CNN CNNLSTM --datasets uci --seeds 0 1 2
 # 3) Deep models on WISDM (13x more windows): subject-wise 3 seeds, random split 1 seed
 python -m src.run_experiments --exp main   --models CNN CNNLSTM --datasets wisdm --seeds 0 1 2 --random-seeds 0
-# 4) Efficiency benchmark, analysis, paper
+# 4) Leave-one-subject-out check on UCI HAR (30 folds, 3 seeds)
+python -m src.run_experiments --exp loso   --models LR RF SVM CNN CNNLSTM --datasets uci --seeds 0 1 2
+# 5) Efficiency benchmark, analysis, paper
 python -m src.benchmark
 python -m src.analyze
+python -m src.analyze_loso
 python paper/build.py

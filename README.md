@@ -10,6 +10,7 @@ This repository reproduces **every number, table and figure** in the paper (`pap
 * **RQ1** — How much does a random (window-level) split inflate performance compared with a subject-wise split?
 * **RQ2** — Under subject-independent evaluation, how do handcrafted features + classical models (LR, RF, SVM) compare with end-to-end deep models on raw signals (1D-CNN, CNN-LSTM)?
 * **RQ3** — How do window length (1.28 / 2.56 / 5.12 s) and model size (edge-device suitability) affect the results?
+* **LOSO check** — Do the conclusions hold under leave-one-subject-out evaluation (UCI HAR, 30 folds)?
 
 ## Datasets (official UCI sources)
 
@@ -33,6 +34,7 @@ To regenerate only the analysis (tables, figures, statistics) from the stored ou
 ```bash
 python scripts/download_data.py   # needed for labels and subject ids
 python -m src.analyze
+python -m src.analyze_loso        # LOSO check (Table IX, results/loso_summary.json; UCI HAR only)
 python paper/build.py             # HTML -> PDF (needs Chrome or Edge)
 ```
 
@@ -48,6 +50,7 @@ src/run_experiments.py  protocols (subject-wise 5-fold / random 5-fold), seeds, 
 src/benchmark.py        parameter count, model size, single-thread CPU latency
 src/stats_utils.py      Wilcoxon, matched-pairs rank-biserial r, Cliff's delta, bootstrap CI, Friedman + Nemenyi
 src/analyze.py          all tables (paper/tables), figures (figures/), results/summary.json
+src/analyze_loso.py     LOSO vs. subject-wise 5-fold on UCI HAR (paper/tables/loso*.tex, results/loso_summary.json)
 results/preds/          out-of-fold predictions of every run (.npz)
 results/runs.jsonl      experiment log (settings, runtime, epochs, validation F1 per run)
 paper/                  paper source (HTML, IEEE two-column layout), build script and PDF
@@ -56,6 +59,7 @@ paper/                  paper source (HTML, IEEE two-column layout), build scrip
 ## Leakage prevention
 
 * Main protocol: **subject-wise 5-fold** (GroupKFold); each seed reshuffles the subject-to-fold assignment.
+* Check: **leave-one-subject-out** on UCI HAR (30 fixed folds; seeds change only the model initialisation).
 * Standardisation (features and raw channels) is fitted on the training fold only.
 * Early-stopping validation for deep models uses 15% of the *training* subjects; the test fold is used once, at the end.
 * Hyperparameters were fixed from the literature before the experiments (no tuning on test data).
@@ -64,6 +68,7 @@ paper/                  paper source (HTML, IEEE two-column layout), build scrip
 ## Hardware / software
 
 Intel Core i5-10300H (4 cores), 8 GB RAM, CPU only; Python 3.13, NumPy 2.5, SciPy 1.18, scikit-learn 1.9, PyTorch 2.14.
+The LOSO runs were executed later on a 4-core Intel Xeon cloud CPU (PyTorch 2.15) with the same code. The UCI HAR archive used there was verified to be byte-identical to the official UCI file (SHA-256 of `UCI HAR Dataset.zip`: `2045e435c955214b38145fb5fa00776c72814f01b203fec405152dac7d5bfeb0`).
 
 ## License and citation
 
