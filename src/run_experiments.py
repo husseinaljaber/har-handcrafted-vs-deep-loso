@@ -5,6 +5,7 @@ Usage (see run_all.sh for the exact plan used in the paper):
     python -m src.run_experiments --exp main --models LR RF SVM CNN CNNLSTM
     python -m src.run_experiments --exp window
     python -m src.run_experiments --exp size
+    python -m src.run_experiments --exp loso --datasets uci --seeds 0 1 2
 """
 import argparse
 import json
@@ -33,6 +34,13 @@ def subject_folds(subjects, seed, k=N_FOLDS):
         yield np.where(~te)[0], np.where(te)[0]
 
 
+def loso_folds(subjects):
+    """Leave-one-subject-out: one fold per subject (deterministic; seeds change only the model)."""
+    for u in np.unique(subjects):
+        te = subjects == u
+        yield np.where(~te)[0], np.where(te)[0]
+
+
 def random_folds(y, seed, k=N_FOLDS):
     """Window-level stratified k-fold (subject leakage; for comparison only)."""
     return StratifiedKFold(k, shuffle=True, random_state=seed).split(np.zeros(len(y)), y)
@@ -40,7 +48,7 @@ def random_folds(y, seed, k=N_FOLDS):
 
 def inner_val_split(tr, y, s, protocol, seed):
     """Validation split taken from the training fold only (for early stopping)."""
-    if protocol == "subject":
+    if protocol in ("subject", "loso"):
         rng = np.random.RandomState(seed + 1000)
         subs = rng.permutation(np.unique(s[tr]))
         nv = max(2, int(round(0.15 * len(subs))))
@@ -67,7 +75,12 @@ def run_config(ds, window, protocol, model, seed, data, width=64):
         return
     y_pred = np.full(len(y), -1, dtype=np.int16)
     fold_ids = np.full(len(y), -1, dtype=np.int8)
-    folds = subject_folds(s, seed) if protocol == "subject" else random_folds(y, seed)
+    if protocol == "subject":
+        folds = subject_folds(s, seed)
+    elif protocol == "loso":
+        folds = loso_folds(s)
+    else:
+        folds = random_folds(y, seed)
     t0, info = time.time(), {}
     fold_f1 = []
     for f, (tr, te) in enumerate(folds):
@@ -104,7 +117,7 @@ def run_config(ds, window, protocol, model, seed, data, width=64):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--exp", choices=["main", "window", "size", "all"], default="all")
+    ap.add_argument("--exp", choices=["main", "window", "size", "loso", "all"], default="all")
     ap.add_argument("--models", nargs="+", default=list(CLASSICAL + DEEP))
     ap.add_argument("--datasets", nargs="+", default=["uci", "wisdm"])
     ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2, 3, 4])
@@ -133,6 +146,10 @@ def main():
                 for seed in args.seeds:
                     for m in args.models:
                         run_config(ds, w, "subject", m, seed, data(ds, w))
+        if "loso" in exps:
+            for seed in args.seeds:
+                for m in args.models:
+                    run_config(ds, 2.56, "loso", m, seed, data(ds, 2.56))
         if "size" in exps and "CNN" in args.models:
             for seed in args.seeds:
                 for k in (8, 16, 32, 128):
