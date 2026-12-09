@@ -377,7 +377,7 @@ const models = ["LR", "RF", "SVM", "1D-CNN", "CNN-LSTM"];
   s.addText("Robustness Check: Leave-One-Subject-Out", { placeholder: "title" });
   s.addChart(pres.charts.BAR, [
     { name: "Subject-wise 5-fold", labels: models, values: [93.16, 92.80, 93.37, 92.81, 91.52] },
-    { name: "LOSO (30 folds)", labels: models, values: [93.24, 93.16, 93.58, 92.65, 91.85] },
+    { name: "LOSO (30 folds)", labels: models, values: [93.243, 93.160, 93.584, 92.646, 91.845] },
   ], {
     x: 0.6, y: 1.6, w: 7.2, h: 4.9, barDir: "col", barGrouping: "clustered", chartColors: [BLUE, ORANGE], showLegend: true, legendPos: "b",
     showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 10, dataLabelColor: GREY, dataLabelFormatCode: "0.0", barGapWidthPct: 60,
