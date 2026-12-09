@@ -70,6 +70,11 @@ paper/                  paper source (HTML, IEEE two-column layout), build scrip
 Intel Core i5-10300H (4 cores), 8 GB RAM, CPU only; Python 3.13, NumPy 2.5, SciPy 1.18, scikit-learn 1.9, PyTorch 2.14.
 The LOSO runs were executed later on a 4-core Intel Xeon cloud CPU (PyTorch 2.15) with the same code. The UCI HAR archive used there was verified to be byte-identical to the official UCI file (SHA-256 of `UCI HAR Dataset.zip`: `2045e435c955214b38145fb5fa00776c72814f01b203fec405152dac7d5bfeb0`).
 
+## Author contributions and AI use
+
+The author (Hüseyin ALCABİR) defined the research questions and hypotheses, designed the experiments and the statistical analysis plan, ran the main experiments on the author's own laptop, decided to add the LOSO check prescribed by the topic card, verified every reported number against the generated result files, and checked every reference against its original source.
+A generative AI assistant (Claude, Anthropic) was used as a support tool for code writing, the statistical analysis scripts and language editing; the LOSO runs were executed with its help on a cloud CPU using this repository's code and are logged in `results/runs.jsonl`. The AI tool is not an author; the author takes full responsibility for the content. The same statement appears in the paper ("AI Use Statement").
+
 ## License and citation
 
 Code: MIT. Please cite the original dataset papers: Anguita et al. (ESANN 2013) and Weiss et al. (IEEE Access 2019).

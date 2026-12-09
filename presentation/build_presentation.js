@@ -476,6 +476,7 @@ const models = ["LR", "RF", "SVM", "1D-CNN", "CNN-LSTM"];
     { text: "github.com/husseinaljaber/har-handcrafted-vs-deep-loso", options: { color: ICE, hyperlink: { url: "https://github.com/husseinaljaber/har-handcrafted-vs-deep-loso" }, breakLine: true } },
     { text: "bash run_all.sh reproduces every table and figure · MIT license", options: { color: ICE } },
   ], { x: 0.8, y: 3.9, w: 9.5, h: 1.3, fontSize: 16, margin: 0, valign: "top", isTextBox: true });
+  s.addText("AI use: Claude (Anthropic) was used as a support tool for code, analysis scripts and language editing, and to help run the LOSO check. Research questions, design, main experiments and verification by the author. Full statement in the paper.", { x: 0.8, y: 5.55, w: 9.6, h: 0.75, fontSize: 12, italic: true, color: ICE, margin: 0, valign: "top", isTextBox: true });
   s.addText("Hüseyin ALCABİR · Fatih Sultan Mehmet Vakıf University", { x: 0.8, y: 6.75, w: 9, h: 0.3, fontSize: 11, color: LGREY, margin: 0, isTextBox: true });
   s.addNotes("Everything is open on GitHub: the code, the experiment log and every out-of-fold prediction. One command reproduces the study. Thank you, I am happy to take questions.");
 }
